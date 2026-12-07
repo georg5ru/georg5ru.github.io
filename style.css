@@ -740,7 +740,7 @@ button:focus-visible {
 
 .cart-layout {
   display: grid;
-  grid-template-columns: minmax(0, 2.2fr) minmax(280px, 1fr);
+  grid-template-columns: minmax(0, 2fr) minmax(320px, 1fr);
   gap: 28px 40px;
   align-items: start;
   border: none;
@@ -789,21 +789,21 @@ button:focus-visible {
 }
 .cart-item__title {
   margin: 0 0 10px;
-  font-size: clamp(30px, 2.4vw, 52px);
+  font-size: clamp(24px, 2vw, 34px);
   font-weight: 500;
   line-height: 1.2;
 }
 .cart-item__description {
   margin: 0;
   color: #666;
-  font-size: 16px;
+  font-size: 14px;
   line-height: 1.5;
 }
 .cart-item__price-block {
   margin-top: 18px;
 }
 .cart-item__price {
-  font-size: clamp(22px, 2vw, 40px);
+  font-size: clamp(20px, 1.5vw, 26px);
   font-weight: 500;
 }
 .cart-item__actions {
@@ -874,13 +874,15 @@ button:focus-visible {
 .cart-summary {
   display: flex;
   flex-direction: column;
-  gap: 22px;
-  padding: 38px 44px 44px;
+  justify-content: space-between;
+  gap: 18px;
+  align-self: stretch;
+  padding: 38px 48px 44px;
   border: none;
   background: #e8e7e5;
 }
 .cart-summary__title {
-  margin: 0 0 20px;
+  margin: 0;
   text-align: center;
   font-size: 30px;
   font-weight: 600;
@@ -908,7 +910,7 @@ button:focus-visible {
   justify-content: space-between;
   gap: 12px;
   justify-content: center;
-  margin-top: 22px;
+  margin-top: 0;
   padding-top: 0;
   border-top: 0;
   font-size: 18px;
@@ -919,7 +921,7 @@ button:focus-visible {
 }
 
 .cart-submit-button {
-  width: 220px;
+  width: 100%;
   min-height: 44px;
   align-self: center;
   background: #f0efee;
@@ -944,6 +946,15 @@ button:focus-visible {
 .cart-offers {
   margin-top: 52px;
 }
+.cart-offers .product-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 30px 24px;
+}
+.cart-offers .product-card {
+  width: 100%;
+  min-width: 0;
+}
 
 .product-grid--compact {
   gap: 30px 24px;
@@ -952,6 +963,9 @@ button:focus-visible {
 @media (max-width: 1024px) {
   .cart-layout {
     grid-template-columns: 1fr;
+  }
+  .cart-offers .product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .cart-item {
     grid-template-columns: 180px minmax(0, 1fr) 52px;
@@ -1188,6 +1202,10 @@ button:focus-visible {
   text-underline-offset: 4px;
 }
 
+.navigation-link__icon {
+  display: none;
+}
+
 .site-footer {
   display: flex;
   justify-content: center;
@@ -1195,10 +1213,9 @@ button:focus-visible {
   background: #f7f6f6;
 }
 .site-footer__inner {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1.25fr 1.5fr;
   align-items: flex-start;
-  justify-content: space-between;
   gap: 40px;
   width: 100%;
   max-width: 1600px;
@@ -1207,7 +1224,7 @@ button:focus-visible {
 }
 .site-footer__brand {
   display: inline-block;
-  flex: 1 1 190px;
+  flex: none;
   margin-top: 3px;
   align-self: flex-start;
 }
@@ -1248,11 +1265,10 @@ button:focus-visible {
 }
 .site-footer__subscribe {
   display: flex;
-  flex: 0 1 250px;
   flex-direction: column;
   gap: 8px;
+  width: 100%;
   max-width: 250px;
-  margin-left: auto;
   min-width: 0;
   align-self: flex-start;
 }
@@ -1272,9 +1288,8 @@ button:focus-visible {
   font-size: 12px;
 }
 .site-footer__subscribe-button {
-  width: 128px;
+  width: 100%;
   min-height: 36px;
-  margin-left: auto;
   border: 0;
   border-radius: 18px;
   background: #eae8e8;
@@ -1349,23 +1364,96 @@ button:focus-visible {
   .hero__navigation {
     gap: 14px;
   }
+  .hero__header,
+  .cart-hero__header,
+  .catalog-hero__top {
+    position: relative;
+    flex-wrap: nowrap;
+    gap: 10px;
+  }
+  .hero__search,
+  .cart-hero__search,
+  .catalog-hero__search {
+    position: relative;
+    order: 0;
+    display: block;
+    flex: 0 0 32px;
+    width: 32px;
+    margin: 0;
+  }
+  .hero__search:focus-within,
+  .cart-hero__search:focus-within,
+  .catalog-hero__search:focus-within {
+    position: absolute;
+    z-index: 4;
+    top: calc(100% + 8px);
+    right: 0;
+    flex: 0 0 min(100%, 100vw - 40px);
+    width: min(100%, 100vw - 40px);
+  }
+  .hero__search input,
+  .cart-hero__search input,
+  .catalog-hero__search input {
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='m15.5 15.5 5 5'/%3E%3C/svg%3E") no-repeat center;
+    color: transparent;
+    font-size: 0;
+    cursor: pointer;
+  }
+  .hero__search input::placeholder,
+  .cart-hero__search input::placeholder,
+  .catalog-hero__search input::placeholder {
+    color: transparent;
+  }
+  .hero__search input:focus,
+  .cart-hero__search input:focus,
+  .catalog-hero__search input:focus {
+    position: static;
+    width: 100%;
+    height: 38px;
+    padding: 0 12px;
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    border-radius: 24px;
+    background-color: rgba(0, 0, 0, 0.45);
+    background-image: none;
+    color: #fff;
+    font-size: 14px;
+  }
   .hero__navigation-link,
   .cart-hero__navigation-link,
   .catalog-hero__navigation-link {
-    width: 24px;
-    overflow: hidden;
+    display: inline-flex;
+    width: 28px;
+    height: 32px;
+    align-items: center;
+    justify-content: center;
+    overflow: visible;
     white-space: nowrap;
   }
-  .hero__navigation-link img,
-  .cart-hero__navigation-link img,
-  .catalog-hero__navigation-link img {
-    flex: 0 0 18px;
+  .navigation-link__label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    clip-path: inset(50%);
+  }
+  .navigation-link__icon {
+    display: block;
+    width: 20px;
+    height: 20px;
   }
   .hero__content {
     margin-top: 42px;
   }
   .hero__title {
-    font-size: clamp(36px, 10vw, 48px);
+    max-width: 250px;
+    font-size: clamp(28px, 8vw, 36px);
   }
   .hero__subtitle {
     font-size: 16px;
@@ -1380,7 +1468,7 @@ button:focus-visible {
     font-size: 30px;
   }
   .categories__grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1fr);
     gap: 14px;
   }
   .category-card,
@@ -1389,7 +1477,7 @@ button:focus-visible {
     grid-column: span 1;
     height: auto;
     min-height: 0;
-    aspect-ratio: 1/0.85;
+    aspect-ratio: 1.35/1;
   }
   .category-card__title {
     font-size: clamp(16px, 5vw, 22px);

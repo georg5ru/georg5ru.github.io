@@ -90,7 +90,7 @@
 
 .cart-layout {
   display: grid;
-  grid-template-columns: minmax(0, 2.2fr) minmax(280px, 1fr);
+  grid-template-columns: minmax(0, 2fr) minmax(320px, 1fr);
   gap: 28px 40px;
   align-items: start;
   border: none;
@@ -142,7 +142,7 @@
 
   &__title {
     margin: 0 0 10px;
-    font-size: clamp(30px, 2.4vw, 52px);
+    font-size: clamp(24px, 2vw, 34px);
     font-weight: 500;
     line-height: 1.2;
   }
@@ -150,7 +150,7 @@
   &__description {
     margin: 0;
     color: $text-muted;
-    font-size: 16px;
+    font-size: 14px;
     line-height: 1.5;
   }
 
@@ -159,7 +159,7 @@
   }
 
   &__price {
-    font-size: clamp(22px, 2vw, 40px);
+    font-size: clamp(20px, 1.5vw, 26px);
     font-weight: 500;
   }
 
@@ -236,13 +236,15 @@
 .cart-summary {
   display: flex;
   flex-direction: column;
-  gap: 22px;
-  padding: 38px 44px 44px;
+  justify-content: space-between;
+  gap: 18px;
+  align-self: stretch;
+  padding: 38px 48px 44px;
   border: none;
   background: #e8e7e5;
 
   &__title {
-    margin: 0 0 20px;
+    margin: 0;
     text-align: center;
     font-size: 30px;
     font-weight: 600;
@@ -274,7 +276,7 @@
     justify-content: space-between;
     gap: 12px;
     justify-content: center;
-    margin-top: 22px;
+    margin-top: 0;
     padding-top: 0;
     border-top: 0;
     font-size: 18px;
@@ -287,7 +289,7 @@
 }
 
 .cart-submit-button {
-  width: 220px;
+  width: 100%;
   min-height: 44px;
   align-self: center;
   background: #f0efee;
@@ -315,6 +317,17 @@
 
 .cart-offers {
   margin-top: 52px;
+
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 30px 24px;
+  }
+
+  .product-card {
+    width: 100%;
+    min-width: 0;
+  }
 }
 
 .product-grid--compact {
@@ -324,6 +337,10 @@
 @media (max-width: 1024px) {
   .cart-layout {
     grid-template-columns: 1fr;
+  }
+
+  .cart-offers .product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .cart-item {

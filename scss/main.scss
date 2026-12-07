@@ -175,6 +175,10 @@
   }
 }
 
+.navigation-link__icon {
+  display: none;
+}
+
 .site-footer {
   display: flex;
   justify-content: center;
@@ -182,10 +186,9 @@
   background: $bg-soft;
 
   &__inner {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1.25fr 1.5fr;
     align-items: flex-start;
-    justify-content: space-between;
     gap: 40px;
     width: 100%;
     max-width: 1600px;
@@ -195,7 +198,7 @@
 
   &__brand {
     display: inline-block;
-    flex: 1 1 190px;
+    flex: none;
     margin-top: 3px;
     align-self: flex-start;
 
@@ -245,11 +248,10 @@
 
   &__subscribe {
     display: flex;
-    flex: 0 1 250px;
     flex-direction: column;
     gap: 8px;
+    width: 100%;
     max-width: 250px;
-    margin-left: auto;
     min-width: 0;
     align-self: flex-start;
   }
@@ -272,9 +274,8 @@
   }
 
   &__subscribe-button {
-    width: 128px;
+    width: 100%;
     min-height: 36px;
-    margin-left: auto;
     border: 0;
     border-radius: 18px;
     background: $button-soft;
@@ -347,17 +348,97 @@
   .hero__brand img { width: 150px; }
   .hero__search { order: 3; width: 100%; }
   .hero__navigation { gap: 14px; }
+  .hero__header,
+  .cart-hero__header,
+  .catalog-hero__top {
+    position: relative;
+    flex-wrap: nowrap;
+    gap: 10px;
+  }
+
+  .hero__search,
+  .cart-hero__search,
+  .catalog-hero__search {
+    position: relative;
+    order: 0;
+    display: block;
+    flex: 0 0 32px;
+    width: 32px;
+    margin: 0;
+  }
+
+  .hero__search:focus-within,
+  .cart-hero__search:focus-within,
+  .catalog-hero__search:focus-within {
+    position: absolute;
+    z-index: 4;
+    top: calc(100% + 8px);
+    right: 0;
+    flex: 0 0 min(100%, calc(100vw - 40px));
+    width: min(100%, calc(100vw - 40px));
+  }
+
+  .hero__search input,
+  .cart-hero__search input,
+  .catalog-hero__search input {
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='m15.5 15.5 5 5'/%3E%3C/svg%3E") no-repeat center;
+    color: transparent;
+    font-size: 0;
+    cursor: pointer;
+  }
+
+  .hero__search input::placeholder,
+  .cart-hero__search input::placeholder,
+  .catalog-hero__search input::placeholder {
+    color: transparent;
+  }
+
+  .hero__search input:focus,
+  .cart-hero__search input:focus,
+  .catalog-hero__search input:focus {
+    position: static;
+    width: 100%;
+    height: 38px;
+    padding: 0 12px;
+    border: 1px solid rgba(255, 255, 255, .9);
+    border-radius: 24px;
+    background-color: rgba(0, 0, 0, .45);
+    background-image: none;
+    color: #fff;
+    font-size: 14px;
+  }
+
   .hero__navigation-link,
   .cart-hero__navigation-link,
   .catalog-hero__navigation-link {
-    width: 24px;
-    overflow: hidden;
+    display: inline-flex;
+    width: 28px;
+    height: 32px;
+    align-items: center;
+    justify-content: center;
+    overflow: visible;
     white-space: nowrap;
   }
-  .hero__navigation-link img,
-  .cart-hero__navigation-link img,
-  .catalog-hero__navigation-link img {
-    flex: 0 0 18px;
+
+  .navigation-link__label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    clip-path: inset(50%);
+  }
+
+  .navigation-link__icon {
+    display: block;
+    width: 20px;
+    height: 20px;
   }
 
   .hero__content {
@@ -365,7 +446,8 @@
   }
 
   .hero__title {
-    font-size: clamp(36px, 10vw, 48px);
+    max-width: 250px;
+    font-size: clamp(28px, 8vw, 36px);
   }
 
   .hero__subtitle {
@@ -384,7 +466,7 @@
   }
 
   .categories__grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1fr);
     gap: 14px;
   }
 
@@ -394,7 +476,7 @@
     grid-column: span 1;
     height: auto;
     min-height: 0;
-    aspect-ratio: 1 / .85;
+    aspect-ratio: 1.35 / 1;
   }
 
   .category-card__title {
